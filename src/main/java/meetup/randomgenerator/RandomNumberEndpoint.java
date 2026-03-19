@@ -20,16 +20,16 @@ public class RandomNumberEndpoint {
     private Random random = new Random();
 
     @RequestMapping(value = "/random", produces = "application/json")
-    public Map<String, String> random() {
-        Map<String, String> ret = new HashMap<>();
+    public Map<String, Object> random() {
+        Map<String, Object> ret = new HashMap<>();
         ret.put("id", id.toString());
+        ret.put("random", random.nextInt());
         return ret;
     }
 
-     @RequestMapping(value = "/", produces = "application/json")
-    public String Hello() {
-        
-        return "This is from  hello world spring boot application!";
+    @RequestMapping(value = "/", produces = "application/json")
+    public String hello() {
+        return "This is from hello world spring boot application!";
     }    
     
 }
